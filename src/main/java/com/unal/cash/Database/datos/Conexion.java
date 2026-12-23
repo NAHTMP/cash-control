@@ -12,19 +12,19 @@ public class Conexion {
     }
     
     public static void close(ResultSet rs) throws SQLException{
-        rs.close();
+        if (rs != null) rs.close();
     }
     
     public static void close(PreparedStatement smtm) throws SQLException{
-        smtm.close();
+        if (smtm != null) smtm.close();
     }
     
     public static void close(Connection conn) throws SQLException{
-        conn.close();
+        if (conn != null) conn.close();
     }
     
     public static void close(Statement smtm) throws SQLException{
-        smtm.close();
+        if (smtm != null) smtm.close();
     }
     public static void main(String[] args) {
         try {
