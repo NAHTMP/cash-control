@@ -149,7 +149,7 @@ public class RegisterController {
             String[] datosStrToDbl = new String[]{telefono, ingresosmensuales, transporte, alimentacion, servicios, educacion, entretenimiento, personal, excedentefindemes, perfilconsumo};
             System.out.println("datosStrToDbl: " + Arrays.toString(datosStrToDbl));
             double[] datosDbl = Arrays.stream(datosStrToDbl)
-                    .mapToDouble(Double::parseDouble)
+                    .mapToDouble(RegisterController::parseOptionalDouble)
                     .toArray();
 
             try {
@@ -157,7 +157,13 @@ public class RegisterController {
 
                 Persona personaNueva = new Persona(datosStr[0], datosStr[1], datosStr[2], datosStr[3], datosStr[4], datosDbl[0], datosDbl[1], datosDbl[2], datosDbl[3], datosDbl[4], datosDbl[5], datosDbl[6], datosDbl[7], datosDbl[8], datosDbl[9], datosStr[5]);
 
-                this.personaDao.insertar(personaNueva);
+                if (this.personaDao.insertar(personaNueva) == 0) {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setHeaderText(null);
+                    alert.setContentText("No se pudo registrar la cuenta. Verifica que MySQL esté en ejecución (localhost:3306).");
+                    alert.showAndWait();
+                    return;
+                }
 
                 System.out.println("¡Registro de datos exitoso!");
                 new App().mostrarVista("Login/InicioSesion.fxml");
@@ -169,6 +175,18 @@ public class RegisterController {
 
     }
 
+    static double parseOptionalDouble(String value) {
+        if (value == null || value.isEmpty() || value.equalsIgnoreCase("no")) {
+            return 0.0;
+        }
+        try {
+            return Double.parseDouble(value);
+        } catch (NumberFormatException e) {
+            NumberFormatException exception = new NumberFormatException("Invalid numeric value: " + value);
+            exception.initCause(e);
+            throw exception;
+        }
+    }
 
 //    @FXML
 //    void guardarGastos(ActionEvent event) {
