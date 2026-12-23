@@ -149,7 +149,7 @@ public class RegisterController {
             String[] datosStrToDbl = new String[]{telefono, ingresosmensuales, transporte, alimentacion, servicios, educacion, entretenimiento, personal, excedentefindemes, perfilconsumo};
             System.out.println("datosStrToDbl: " + Arrays.toString(datosStrToDbl));
             double[] datosDbl = Arrays.stream(datosStrToDbl)
-                    .mapToDouble(Double::parseDouble)
+                    .mapToDouble(RegisterController::parseOptionalDouble)
                     .toArray();
 
             try {
@@ -169,6 +169,18 @@ public class RegisterController {
 
     }
 
+    static double parseOptionalDouble(String value) {
+        if (value == null || value.isEmpty() || value.equalsIgnoreCase("no")) {
+            return 0.0;
+        }
+        try {
+            return Double.parseDouble(value);
+        } catch (NumberFormatException e) {
+            NumberFormatException exception = new NumberFormatException("Invalid numeric value: " + value);
+            exception.initCause(e);
+            throw exception;
+        }
+    }
 
 //    @FXML
 //    void guardarGastos(ActionEvent event) {
