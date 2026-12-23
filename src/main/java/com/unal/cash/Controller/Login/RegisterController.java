@@ -157,7 +157,13 @@ public class RegisterController {
 
                 Persona personaNueva = new Persona(datosStr[0], datosStr[1], datosStr[2], datosStr[3], datosStr[4], datosDbl[0], datosDbl[1], datosDbl[2], datosDbl[3], datosDbl[4], datosDbl[5], datosDbl[6], datosDbl[7], datosDbl[8], datosDbl[9], datosStr[5]);
 
-                this.personaDao.insertar(personaNueva);
+                if (this.personaDao.insertar(personaNueva) == 0) {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setHeaderText(null);
+                    alert.setContentText("No se pudo registrar la cuenta. Verifica que MySQL esté en ejecución (localhost:3306).");
+                    alert.showAndWait();
+                    return;
+                }
 
                 System.out.println("¡Registro de datos exitoso!");
                 new App().mostrarVista("Login/InicioSesion.fxml");
