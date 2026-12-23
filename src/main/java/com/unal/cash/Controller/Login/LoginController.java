@@ -41,6 +41,16 @@ public class LoginController {
         
         System.out.print("Boton login presionado!!!!");
 
+        try (Connection connection = Conexion.getConnection()) {
+            // PersonaDAO.seleccionar() catches SQLExceptions, so check connectivity before calling it.
+        } catch (SQLException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText(null);
+            alert.setContentText("No se pudo conectar a la base de datos. Verifica que MySQL esté en ejecución (localhost:3306).");
+            alert.showAndWait();
+            return;
+        }
+
         List<Persona> personas = personaDao.seleccionar();
 
         boolean validacionUsuario = false;
