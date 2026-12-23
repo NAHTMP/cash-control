@@ -47,3 +47,9 @@ mvn -DskipTests package
 ## License
 
 License: not yet specified.
+
+## Tests
+
+    mvn test
+
+The suite covers the registration parser (placeholder "no" -> 0.0) and null-safe JDBC close helpers. Tests do not require MySQL.
