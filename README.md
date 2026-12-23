@@ -20,7 +20,7 @@ Java desktop application (JavaFX + MySQL) for personal finance management, inclu
    In PowerShell, use `Get-Content src\main\java\com\unal\cash\Database\cashBuild.sql | mysql -u root -p`.
 
    **Warning:** this script drops and recreates the `cashcontroldb` schema. Back up any existing data first.
-3. `Conexion.java` currently connects to `jdbc:mysql://localhost:3306/test` with user `root` and password `admin`. The SQL script creates `cashcontroldb`, not `test`. To use the schema created by the script, change the JDBC URL in `src/main/java/com/unal/cash/Database/datos/Conexion.java` to use `cashcontroldb`; alternatively, create and populate the `test` schema.
+3. `Conexion.java` connects to `jdbc:mysql://localhost:3306/cashcontroldb` with user `root` and password `admin`.
 
 ## Run
 
