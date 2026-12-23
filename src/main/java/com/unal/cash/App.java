@@ -42,7 +42,7 @@ public class App extends Application {
         historialVistas.push(vistaActual);
         stage.setScene(new Scene(vista));
         vistaActual = vista;
-        stage.setTitle("CashControl");
+        stage.setTitle("Cash Control");
         stage.show();
     }
 
